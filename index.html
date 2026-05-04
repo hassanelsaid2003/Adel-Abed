@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مبروك التوأم عادل & عابد</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Scheherazade+New:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #cce8f4;
+    font-family: 'Amiri', serif;
+  }
+
+  .card {
+    position: relative;
+    width: 420px;
+    height: 750px;
+    border-radius: 30px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(80,160,210,0.3);
+  }
+
+  /* الصورة كخلفية */
+  .bg-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    z-index: 0;
+  }
+
+  /* طبقة فوق الصورة للنصوص */
+  .overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  /* منطقة النص في المنتصف */
+  .text-area {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 0  30px;
+    gap: 10px;
+    margin-top: 20px;
+  }
+
+  .line {
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards;
+    color: #3a6e99;
+  }
+
+  .line-small {
+    font-family: 'Scheherazade New', serif;
+    font-size: 20px;
+    line-height: 1.8;
+    color: #4a7fa5;
+  }
+
+  .line-hamd {
+    font-family: 'Amiri', serif;
+    font-size: 40px;
+    font-weight: 700;
+    color: #2e608a;
+    text-shadow: 0 2px 10px rgba(100,170,220,0.25);
+    line-height: 1.1;
+  }
+
+  .line-dua {
+    font-family: 'Scheherazade New', serif;
+    font-size: 20px;
+    color: #5588aa;
+    line-height: 1.9;
+    border-top: 1px solid rgba(100,180,230,0.35);
+    padding-top: 10px;
+    width: 88%;
+    margin-top: 6px;
+  }
+
+  .line:nth-child(1) { animation-delay: 0.2s; }
+  .line:nth-child(2) { animation-delay: 0.6s; }
+  .line:nth-child(3) { animation-delay: 1.0s; }
+  .line:nth-child(4) { animation-delay: 1.3s; }
+  .line:nth-child(5) { animation-delay: 1.6s; }
+  .line:nth-child(6) { animation-delay: 1.9s; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ===== الأسماء جنب الأطفال ===== */
+  .names-row {
+    position: absolute;
+    bottom: 28px;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 10px;
+    z-index: 2;
+    padding: 0 20px;
+  }
+
+  .name-tag {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    margin-right: 80px;
+    animation: nameFloat 3s ease-in-out infinite;
+  }
+  .name-tag:nth-child(1) { animation-delay: 0s; }
+  .name-tag:nth-child(2) { animation-delay: 0.5s; }
+
+  @keyframes nameFloat {
+    0%,100% { transform: translateY(0); }
+    50%     { transform: translateY(-5px); }
+  }
+
+  .name-bubble {
+    background: rgba(255,255,255,0.88);
+    border: 1.5px solid rgba(120,190,230,0.6);
+    border-radius: 50px;
+    padding: 5px 18px;
+    margin-left: 112px;
+    font-family: 'Amiri', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: #2e608a;
+    box-shadow: 0 4px 15px rgba(100,170,220,0.25);
+    backdrop-filter: blur(4px);
+    white-space: nowrap;
+  }
+
+  .name-line {
+    width: 2px;
+    height: 22px;
+    background: linear-gradient(to bottom, rgba(100,175,225,0.7), transparent);
+    border-radius: 2px;
+  }
+
+  /* stars */
+  .sparkle {
+    position: absolute;
+    pointer-events: none;
+    z-index: 3;
+    animation: twinkle 2.5s ease-in-out infinite;
+    font-size: 13px;
+    color: rgba(100,180,230,0.7);
+  }
+  .sp1 { top: 210px; left: 22px; animation-delay: 0s; }
+  .sp2 { top: 270px; right: 18px; animation-delay: 0.9s; }
+  .sp3 { top: 360px; left: 18px; animation-delay: 1.6s; }
+  .sp4 { top: 440px; right: 22px; animation-delay: 0.4s; }
+
+  @keyframes twinkle {
+    0%,100% { opacity: 0.2; transform: scale(0.8); }
+    50%     { opacity: 1;   transform: scale(1.4); }
+  }
+  @media (max-width: 480px) {
+    .card { width: 320px; height: 570px; }
+    .line-small { font-size: 16px; }
+    .line-hamd { font-size: 28px; }
+    .line-dua { font-size: 16px; width: 90%; }
+    .name-bubble { font-size: 18px; padding: 10px 14px; margin-left: 90px; }
+    .name-line { height: 18px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="card">
+
+  <!-- الصورة كخلفية -->
+  <img class="bg-img" src="./images&video/WhatsApp2.jpeg" alt="خلفية توأم">
+
+  <!-- المحتوى فوق الصورة -->
+  <div class="overlay">
+
+    <!-- نجوم -->
+    <div class="sparkle sp1">✦</div>
+    <div class="sparkle sp2">✧</div>
+    <div class="sparkle sp3">⋆</div>
+    <div class="sparkle sp4">✦</div>
+
+    <!-- النصوص -->
+    <div class="text-area">
+      <div class="line line-small">أَمطر علينا ربي بفيضٍ من النعيم والرضا والسلام</div>
+      <div class="line line-hamd">الحمد لله</div>
+      <div class="line line-small">الذي جعل لنا من زينة الحياة نصيبًا</div>
+      <div class="line line-small">ومن الذكور حظًا وسندًا</div>
+      <div class="line line-small">بفضل من الله رزقنا بتوأمنا</div>
+      <div class="line line-dua">
+        اللهم أنبتهم نباتًا حسنًا وبارك لنا فيهم<br>
+        واجعلهم من عبادك الصالحين
+      </div>
+    </div>
+
+    <!-- الأسماء جنب الأطفال -->
+    <div class="names-row">
+      <!-- اسم عادل (يمين) -->
+      <div class="name-tag">
+        <div class="name-bubble">عادل</div>
+        <div class="name-line"></div>
+      </div>
+
+      <!-- مسافة بين الطفلين -->
+      <div style="width: 80px;"></div>
+
+      <!-- اسم عابد (يسار) -->
+      <div class="name-tag">
+        <div class="name-bubble">عابد</div>
+        <div class="name-line"></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  // نجوم عشوائية تظهر وتختفي
+  const card = document.querySelector('.card');
+
+  const style = document.createElement('style');
+  style.textContent = `@keyframes floatAway { from{opacity:0;transform:translateY(0)} 50%{opacity:0.8} to{opacity:0;transform:translateY(-35px)} }`;
+  document.head.appendChild(style);
+
+  function createStar() {
+    const s = document.createElement('div');
+    const symbols = ['✦','✧','·','⋆','✩'];
+    s.style.cssText = `
+      position:absolute;
+      left:${Math.random()*85+5}%;
+      top:${Math.random()*55+20}%;
+      font-size:${Math.random()*8+7}px;
+      color:rgba(100,180,230,0.65);
+      pointer-events:none;
+      z-index:4;
+      animation: floatAway 2.2s ease forwards;
+    `;
+    s.textContent = symbols[Math.floor(Math.random()*symbols.length)];
+    card.appendChild(s);
+    setTimeout(() => s.remove(), 2200);
+  }
+
+  setInterval(createStar, 1000);
+</script>
+
+</body>
+</html>
